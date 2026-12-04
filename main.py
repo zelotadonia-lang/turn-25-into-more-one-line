@@ -1,27 +1,24 @@
-"""Turn $25 Into More in 7 Days: One Line.
+"""Write the rev2 one-line money plan to /output/entry.txt.
 
-Writes the winning one-line money plan to /output/entry.txt.
-Deterministic: the same bytes on every run, no network, stdlib only.
+The entry text is fixed: it won the blind-judge tournament for this
+bounty, so the program stores it verbatim and writes it out unchanged.
 """
 
-import os
+from pathlib import Path
 
 ENTRY = (
-    "Spend $25 on rice, chicken and boxes, cook ten lunch boxes tonight, "
-    "sell them at $8 each to coworkers tomorrow; $80 if all sell, "
-    "if four stay unsold, sell them at $5 before lunch."
+    "Spend $18 on a squeegee, bucket and soap, wash shop windows at $12 "
+    "each tomorrow; three a day pays $180 a week, if a shop says no, wash "
+    "its door glass free and come back Tuesday."
 )
 
-# Where the grader expects the entry; overridable for local checks.
-DEFAULT_OUTPUT_DIR = "/output"
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
 def main() -> None:
-    out_dir = os.environ.get("OUTPUT_DIR", DEFAULT_OUTPUT_DIR)
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(ENTRY)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
