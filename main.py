@@ -13,7 +13,8 @@ ENTRY = (
 )
 
 OUTPUT_DIR = Path("/output")
-OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
+OUTPUT_FILENAME = "entry.txt"
+OUTPUT_FILE = OUTPUT_DIR / OUTPUT_FILENAME
 
 
 def main() -> None:
